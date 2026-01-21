@@ -1,0 +1,48 @@
+# 新增：处理about页面（避免访问/about时报404）
+@app.route("/about")
+def about():
+    return '''
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>使用说明 - 智能中草药识别</title>
+        <style>
+            * {margin:0; padding:0; box-sizing:border-box; font-family:"微软雅黑";}
+            body {background:#f8f9fa;}
+            .nav {background:#3498db; padding:15px 0; box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+            .nav-inner {max-width:1200px; margin:0 auto; padding:0 20px; display:flex; justify-content:space-between; align-items:center;}
+            .logo {color:white; font-size:24px; font-weight:bold;}
+            .nav-menu a {color:white; text-decoration:none; margin-left:20px; font-size:16px;}
+            .container {max-width:800px; margin:30px auto; padding:0 20px; background:white; border-radius:15px; padding:30px; box-shadow:0 5px 15px rgba(0,0,0,0.05);}
+            .title {text-align:center; color:#2c3e50; margin-bottom:30px; font-size:28px;}
+            .title::after {content:""; display:block; width:80px; height:3px; background:#3498db; margin:10px auto;}
+            .desc {font-size:18px; line-height:2; color:#333; margin-bottom:20px;}
+            .footer {background:#2c3e50; color:white; text-align:center; padding:20px 0; margin-top:50px;}
+        </style>
+    </head>
+    <body>
+        <div class="nav">
+            <div class="nav-inner">
+                <div class="logo">智能中草药识别</div>
+                <div class="nav-menu">
+                    <a href="/">首页识别</a>
+                    <a href="/herb-list">中药大全</a>
+                    <a href="/about">使用说明</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <h2 class="title">使用说明</h2>
+            <div class="desc">1. 点击首页的上传区域，选择清晰的中草药图片（支持jpg/png格式）；</div>
+            <div class="desc">2. 点击「开始智能识别」按钮，等待系统调用AI接口识别药材；</div>
+            <div class="desc">3. 识别成功后会显示药材的药效、药用部位、用法和禁忌；</div>
+            <div class="desc">4. 可在「中药大全」页面查看常见中草药的基础信息。</div>
+        </div>
+        <div class="footer">
+            智能中草药识别工具 © 2026 版权所有
+        </div>
+    </body>
+    </html>
+    '''
